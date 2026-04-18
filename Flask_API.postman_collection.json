@@ -1,0 +1,70 @@
+{
+  "info": {
+    "name": "Flask API",
+    "description": "Health (no auth) and a single chat POST with Basic Auth. Body: JSON {\"message\": \"...\"}. Variables: base_url, api_user, api_password.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5001"
+    },
+    {
+      "key": "api_user",
+      "value": "user"
+    },
+    {
+      "key": "api_password",
+      "value": "pass"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/",
+        "description": "No authentication. Returns API metadata."
+      }
+    },
+    {
+      "name": "Chat",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "{{api_user}}",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "{{api_password}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"Hello from Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{base_url}}/api/chat",
+        "description": "Send a chat line. Body must be JSON with a string field `message`."
+      }
+    }
+  ]
+}

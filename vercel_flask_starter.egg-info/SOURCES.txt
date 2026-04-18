@@ -1,0 +1,8 @@
+README.md
+main.py
+pyproject.toml
+vercel_flask_starter.egg-info/PKG-INFO
+vercel_flask_starter.egg-info/SOURCES.txt
+vercel_flask_starter.egg-info/dependency_links.txt
+vercel_flask_starter.egg-info/requires.txt
+vercel_flask_starter.egg-info/top_level.txt
